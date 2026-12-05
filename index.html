@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>NabbaTech App</title>
+<style>
+:root{color-scheme:light;--bg:#f6f1e6;--card:#fff;--ink:#16301f;--mute:#5d7064;--g1:#0f3d24;--g2:#2e9e5b;--ok:#1f7a45;--line:#e4dccb;--soft:#e8f4ec;--wsoft:#fbeed6;--warn:#b8690a;--bad:#c0392b;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#0c1710;--card:#15261c;--ink:#e8f0ea;--mute:#9db1a3;--g1:#1b5a35;--g2:#4cc27c;--ok:#5fd08c;--line:#24382b;--soft:#1b3326;--wsoft:#3a2c12;--warn:#e0a040;--bad:#e5695b}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#0c1710;--card:#15261c;--ink:#e8f0ea;--mute:#9db1a3;--g1:#1b5a35;--g2:#4cc27c;--ok:#5fd08c;--line:#24382b;--soft:#1b3326;--wsoft:#3a2c12;--warn:#e0a040;--bad:#e5695b}
+*,*::before,*::after{box-sizing:inherit}
+[hidden]{display:none!important}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:15px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+#app{max-width:430px;margin:0 auto;padding:0 14px 96px}
+header{margin:0 -14px 14px;padding:20px 18px 22px;background:linear-gradient(135deg,#0f3d24,#1d6b3e);color:#fff;border-radius:0 0 26px 26px}
+header b{font-size:22px;display:block}
+header small{opacity:.85}
+.demo{display:inline-block;margin-top:10px;padding:3px 10px;border-radius:99px;font-size:12px;background:rgba(255,255,255,.18)}
+h2{font-size:17px;margin:2px 0 10px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px;margin-bottom:12px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px}
+.stat b{display:block;font-size:28px;color:var(--ok)}
+.stat span,small{color:var(--mute)}
+.row{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.pill{display:inline-block;padding:3px 10px;border-radius:99px;font-size:12px;font-weight:600;background:var(--soft);color:var(--ok)}
+.pill.w{background:var(--wsoft);color:var(--warn)}
+.btn{border:0;border-radius:12px;padding:12px 14px;font:inherit;font-weight:600;background:var(--g1);color:#fff;cursor:pointer;width:100%;margin-top:8px}
+.btn.alt{background:var(--soft);color:var(--ok)}
+.btn.red{background:var(--bad)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.seg{display:flex;gap:6px;margin:8px 0}
+.seg button{flex:1;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:10px;padding:9px 4px;font:inherit;font-size:13px;cursor:pointer}
+.seg button.on{background:var(--g1);color:#fff;border-color:var(--g1)}
+.bar{position:relative;height:14px;border-radius:9px;background:var(--soft);overflow:hidden;margin:8px 0}
+.fill{height:100%;background:var(--g2);transition:width .5s}
+.mark{position:absolute;top:0;bottom:0;width:3px;background:var(--ink)}
+.big{font-size:26px;font-weight:800;color:var(--mute)}
+.big.open{color:var(--ok)}
+.big.off{color:var(--bad)}
+.dots{display:flex;gap:4px;margin-top:6px}
+.dots i{flex:1;height:5px;border-radius:3px;background:var(--line)}
+.dots i.on{background:var(--g2)}
+input[type=range]{width:100%;accent-color:var(--g2)}
+input[type=text],input[type=time],select{width:100%;padding:11px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);font:inherit;margin-top:8px}
+ul{margin:0;padding-left:18px}li{margin:4px 0}
+.tab{display:none}.tab.on{display:block}
+nav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:430px;display:flex;background:var(--card);border-top:1px solid var(--line);padding:6px 4px calc(6px + env(safe-area-inset-bottom,0px))}
+nav button{flex:1;border:0;background:none;color:var(--mute);font:inherit;font-size:11px;padding:4px 0;cursor:pointer}
+nav button span{display:block;font-size:20px}
+nav button.on{color:var(--ok);font-weight:700}
+#pv{width:100%;border-radius:14px;margin-top:8px;max-height:220px;object-fit:cover}
+</style>
+</head>
+<body>
+<div id="app">
+<header><b>🌱 NabbaTech</b><small>Grow Smarter. Farm Better.</small><br><span class="demo">Demo mode · simulated data</span></header>
+
+<section class="tab on" id="home">
+  <div class="grid">
+    <div class="stat"><b id="s1">0</b><span>Plants</span></div>
+    <div class="stat"><b id="s2">0</b><span>Healthy</span></div>
+    <div class="stat"><b id="s3">0</b><span>Need attention</span></div>
+    <div class="stat"><b id="s4">0</b><span>Watering tasks today</span></div>
+  </div>
+  <div class="card"><div class="row"><h2>Weather</h2><span class="pill w">Demo data</span></div>
+    <div class="row"><b style="font-size:26px">27°C</b><small>Sunny · humidity 41% · rain 5%</small></div>
+    <small>High temperatures expected tomorrow. Water early in the morning.</small></div>
+  <div class="card"><h2>Recent notifications</h2><ul id="nl"></ul></div>
+</section>
+
+<section class="tab" id="plants">
+  <div id="pl"></div>
+  <div class="card"><h2>Add a plant</h2>
+    <input type="text" id="pn" placeholder="Plant name, for example Mint">
+    <select id="pg"><option>Indoor</option><option>Outdoor garden</option><option>Garden</option><option>Greenhouse</option></select>
+    <button class="btn" id="add">Add plant</button></div>
+</section>
+
+<section class="tab" id="irr">
+  <div class="card">
+    <span class="pill w">Demo · simulated sensor and valve, no hardware connected</span>
+    <h2 style="margin-top:10px">Garden water valve</h2>
+    <div class="row"><small>Connected irrigation system · <span id="on">Online</span></small><span id="vs" class="big">CLOSED</span></div>
+    <div class="row" style="margin-top:12px"><span>Soil moisture <b id="mv">44%</b></span><span>Target <b id="tv">55%</b></span></div>
+    <div class="bar"><div class="fill" id="fill"></div><div class="mark" id="mk"></div></div>
+    <div class="seg"><button data-m="auto">Automatic</button><button data-m="manual">Manual</button><button data-m="scheduled">Scheduled</button></div>
+    <div id="sch" hidden><input type="time" id="tm" value="06:30"><button class="btn alt" id="run">Run scheduled watering now</button></div>
+    <button class="btn" id="man">Open valve</button>
+    <label><small>Target moisture</small><input type="range" id="tr" min="40" max="80" value="55"></label>
+    <label><small>Maximum watering time: <b id="mdv">20</b> min (demo clock: 1 second = 1 minute)</small><input type="range" id="md" min="5" max="30" value="20"></label>
+    <button class="btn red" id="esc">Emergency shutoff</button>
+  </div>
+  <div class="card"><h2>Try the demo</h2>
+    <button class="btn alt" id="dry">Drop soil moisture</button>
+    <button class="btn alt" id="off">Simulate connection loss</button>
+    <small>If the connection is lost, the controller closes the valve by default.</small></div>
+  <div class="card"><h2>Irrigation history</h2><ul id="hl"></ul></div>
+</section>
+
+<section class="tab" id="diag">
+  <div class="card"><span class="pill w">Demo mode · results are simulated, no AI service connected</span>
+    <h2 style="margin-top:10px">AI diagnosis</h2>
+    <small>Take or upload a photo of a damaged leaf.</small>
+    <input type="file" id="ph" accept="image/*" capture="environment" style="margin-top:8px;width:100%">
+    <img id="pv" alt="Plant photo preview" hidden>
+    <button class="btn" id="go" disabled>Analyze photo</button></div>
+  <div class="card" id="res" hidden></div>
+</section>
+
+<section class="tab" id="prof">
+  <div class="card"><h2>I am a</h2>
+    <div class="seg"><button data-u="Individual">Individual</button><button data-u="Gardener">Gardener</button><button data-u="Farmer">Farmer</button></div>
+    <small>Languages: English now. Arabic and French are planned.</small></div>
+  <div class="card"><h2>Notifications</h2>
+    <label class="row"><span>Watering alerts</span><input type="checkbox" checked></label>
+    <label class="row"><span>Disease and pest alerts</span><input type="checkbox" checked></label>
+    <label class="row"><span>Weather alerts</span><input type="checkbox" checked></label></div>
+  <div class="card"><h2>Plans</h2>
+    <div class="row"><span>Free</span><b>0 DA</b></div>
+    <div class="row"><span>Premium</span><b>400 DA/month</b></div>
+    <small>Payments are not connected in this prototype.</small></div>
+</section>
+
+<nav>
+  <button class="on" data-t="home"><span>🏠</span>Home</button>
+  <button data-t="plants"><span>🌿</span>My Plants</button>
+  <button data-t="irr"><span>💧</span>Irrigation</button>
+  <button data-t="diag"><span>🔍</span>Diagnosis</button>
+  <button data-t="prof"><span>👤</span>Profile</button>
+</nav>
+</div>
+<script>
+const $=id=>document.getElementById(id);
+const S={m:44,v:false,off:false,mode:'auto',t:55,min:35,max:20,ot:0,u:'Individual',h:[],n:[{t:'08:00',msg:'Welcome to NabbaTech. Add your first plant.'}],
+P:[{n:'My Tomato Plant',loc:'Outdoor garden',d:'15 Nov',st:3,live:1},{n:'Basil',loc:'Indoor',d:'2 Nov',st:4,m:61},{n:'Pepper',loc:'Greenhouse',d:'28 Oct',st:5,m:52},{n:'Rose',loc:'Garden',d:'10 Sep',st:6,m:29}]};
+const ST=['Seed','Germination','First leaves','Vegetative growth','Flowering','Fruit development','Harvest'];
+const clock=()=>new Date().toLocaleTimeString([], {hour:'2-digit',minute:'2-digit'});
+const esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const log=m=>{S.h.unshift(clock()+' · '+m);S.h.length=Math.min(S.h.length,6)};
+const note=m=>{S.n.unshift({t:clock(),msg:m});S.n.length=Math.min(S.n.length,5)};
+const mo=p=>p.live?S.m:p.m;
+function openV(w){if(S.off||S.v)return;S.v=true;S.ot=0;log('Valve OPENED – '+w)}
+function shut(w){if(!S.v)return;S.v=false;log('Valve CLOSED – '+w)}
+function render(){
+  const m=Math.round(S.m);
+  $('vs').textContent=S.off?'OFFLINE':S.v?'OPEN':'CLOSED';
+  $('vs').className='big'+(S.off?' off':S.v?' open':'');
+  $('on').textContent=S.off?'Offline':'Online';
+  $('fill').style.width=m+'%';$('mk').style.left=S.t+'%';
+  $('mv').textContent=m+'%';$('tv').textContent=S.t+'%';$('mdv').textContent=S.max;
+  $('man').disabled=S.off||S.mode!=='manual';
+  $('man').textContent=S.v?'Close valve':'Open valve';
+  $('sch').hidden=S.mode!=='scheduled';
+  $('run').disabled=S.off||S.v;
+  $('off').textContent=S.off?'Reconnect controller':'Simulate connection loss';
+  document.querySelectorAll('[data-m]').forEach(x=>x.classList.toggle('on',x.dataset.m===S.mode));
+  document.querySelectorAll('[data-u]').forEach(x=>x.classList.toggle('on',x.dataset.u===S.u));
+  $('hl').innerHTML=S.h.map(x=>'<li>'+x+'</li>').join('')||'<li>No irrigation activity yet.</li>';
+  $('nl').innerHTML=S.n.map(x=>'<li><small>'+x.t+'</small> '+esc(x.msg)+'</li>').join('');
+  const need=S.P.filter(p=>mo(p)<S.min).length;
+  $('s1').textContent=S.P.length;$('s2').textContent=S.P.length-need;$('s3').textContent=need;$('s4').textContent=need;
+  $('pl').innerHTML=S.P.map(p=>{const v=Math.round(mo(p)),bad=v<S.min;
+    return '<div class="card"><div class="row"><b>'+esc(p.n)+'</b><span class="pill'+(bad?' w':'')+'">'+(bad?'Needs attention':'Healthy')+'</span></div>'
+    +'<small>Planted '+esc(p.d)+' · '+esc(p.loc)+'</small><div class="row" style="margin-top:6px"><span>Soil moisture</span><b>'+v+'%</b></div>'
+    +'<small>'+ST[p.st]+'</small><div class="dots">'+ST.map((_,i)=>'<i class="'+(i<=p.st?'on':'')+'"></i>').join('')+'</div></div>'}).join('');
+}
+setInterval(()=>{
+  if(!S.off){
+    if(S.v){S.m=Math.min(100,S.m+1.6);S.ot++;
+      if(S.mode!=='manual'&&S.m>=S.t){shut('target moisture reached');note('Your tomato plant has been watered successfully.')}
+      else if(S.ot>=S.max){shut('maximum watering time reached');note('Watering stopped at the maximum time. Check your irrigation line.')}
+    }else{S.m=Math.max(0,S.m-1.1);
+      if(S.mode==='auto'&&S.m<S.min){openV('soil moisture below '+S.min+'%');note('Soil moisture is low. Automatic watering started.')}}
+  }
+  render();
+},1000);
+document.addEventListener('click',e=>{
+  const b=e.target.closest('button');if(!b)return;const id=b.id;
+  if(b.dataset.t){document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('on',x.id===b.dataset.t));document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('on',x===b));scrollTo(0,0)}
+  else if(b.dataset.m)S.mode=b.dataset.m;
+  else if(b.dataset.u)S.u=b.dataset.u;
+  else if(id==='man')S.v?shut('manual'):openV('manual');
+  else if(id==='run')openV('scheduled run');
+  else if(id==='esc'){S.mode='manual';shut('EMERGENCY SHUTOFF');note('Emergency shutoff used. Automatic mode is now off.')}
+  else if(id==='dry')S.m=Math.min(S.m,36);
+  else if(id==='off'){S.off=!S.off;if(S.off){shut('connection lost, safe default');note('Connection lost. The valve was closed for safety.')}else log('Controller back online')}
+  else if(id==='add'){const n=$('pn').value.trim();if(!n)return;S.P.push({n,loc:$('pg').value,d:new Date().toLocaleDateString([], {day:'numeric',month:'short'}),st:0,m:50});$('pn').value='';note(n+' was added to your plants.')}
+  else if(id==='go'){$('res').hidden=false;$('res').innerHTML='<span class="pill w">Simulated result</span><h2 style="margin-top:10px">Possible fungal leaf infection</h2><p><b>Confidence: 62%</b> (not certain)</p><p><b>Symptoms:</b> brown spots with yellow rings on lower leaves.</p><p><b>What to try:</b> remove badly affected leaves, water the soil and not the leaves, and improve airflow.</p><p><small>The result is uncertain. If symptoms continue, consult an agricultural specialist.</small></p>'}
+  render();
+});
+$('tr').oninput=e=>{S.t=+e.target.value;render()};
+$('md').oninput=e=>{S.max=+e.target.value;render()};
+$('ph').onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{$('pv').src=r.result;$('pv').hidden=false;$('go').disabled=false};r.readAsDataURL(f)};
+render();
+</script>
+</body>
+</html>
