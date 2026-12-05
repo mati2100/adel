@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>NabbaTech – Smart farm management</title>
+<style>
+:root{color-scheme:light;--bg:#f6f1e6;--card:#fff;--ink:#16301f;--mute:#5d7064;--g1:#0f3d24;--g2:#2e9e5b;--ok:#1f7a45;--line:#e4dccb;--soft:#e8f4ec;--wsoft:#fbeed6;--warn:#b8690a;--bad:#c0392b;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#0c1710;--card:#15261c;--ink:#e8f0ea;--mute:#9db1a3;--g1:#1b5a35;--g2:#4cc27c;--ok:#5fd08c;--line:#24382b;--soft:#1b3326;--wsoft:#3a2c12;--warn:#e0a040;--bad:#e5695b}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#0c1710;--card:#15261c;--ink:#e8f0ea;--mute:#9db1a3;--g1:#1b5a35;--g2:#4cc27c;--ok:#5fd08c;--line:#24382b;--soft:#1b3326;--wsoft:#3a2c12;--warn:#e0a040;--bad:#e5695b}
+*,*::before,*::after{box-sizing:inherit}
+[hidden]{display:none!important}
+html{scroll-padding-top:calc(60px + env(safe-area-inset-top,0px));scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:#0f3d24;z-index:20}
+h1,h2,h3{font-family:"Iowan Old Style","Palatino Linotype",Georgia,serif;line-height:1.15;margin:0 0 10px}
+h1{font-size:clamp(34px,7vw,58px)}h2{font-size:clamp(26px,4.5vw,36px)}h3{font-size:19px}
+.wrap{max-width:1060px;margin:0 auto;padding:0 18px}
+.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:21;background:#0f3d24;color:#fff}
+.top .wrap{display:flex;align-items:center;gap:14px;height:58px}
+.logo{font-weight:800;font-size:19px;margin-right:auto}
+.top a{color:#dcefe3;text-decoration:none;font-size:15px}
+.links{display:flex;gap:16px}
+@media(max-width:640px){.links{display:none}}
+.b{border:0;border-radius:12px;padding:11px 18px;font:inherit;font-weight:700;background:#2e9e5b;color:#fff;cursor:pointer}
+.b.ghost{background:transparent;border:1px solid currentColor}
+.b.s{padding:7px 12px;font-size:14px;border-radius:10px}
+.b.light{background:#f6f1e6;color:#0f3d24}
+.b:disabled{opacity:.45;cursor:not-allowed}
+.hero{background:linear-gradient(160deg,#0f3d24,#1d6b3e);color:#fff;padding:64px 0 72px}
+.hero p{max-width:560px;font-size:18px;color:#d6ebdd}
+.hero .row{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
+section.s{padding:56px 0}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin-top:20px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px}
+.card p{margin:6px 0 0;color:var(--mute)}
+.ico{font-size:26px}
+.flow{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:18px}
+.flow span{background:var(--soft);color:var(--ok);padding:9px 14px;border-radius:99px;font-weight:700}
+.price b{font-size:28px;display:block;margin:6px 0}
+.price ul{padding-left:18px;margin:10px 0 14px;color:var(--mute)}
+.price.hot{border:2px solid var(--g2)}
+footer{background:#0f3d24;color:#cfe6d7;padding:28px 0;font-size:14px}
+.modal{position:fixed;inset:0;background:rgba(5,20,12,.6);z-index:30;display:flex;align-items:center;justify-content:center;padding:14px;overflow:auto}
+.box{background:var(--card);border-radius:20px;padding:22px;width:100%;max-width:520px;max-height:100%;overflow:auto}
+.fg{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media(max-width:520px){.fg{grid-template-columns:1fr}}
+label{display:block;font-size:13px;color:var(--mute)}
+input,select{width:100%;padding:10px;margin-top:4px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);font:inherit}
+.err{color:var(--bad);font-size:14px;min-height:20px}
+.pill{display:inline-block;padding:3px 10px;border-radius:99px;font-size:12px;font-weight:700;background:var(--soft);color:var(--ok)}
+.pill.w{background:var(--wsoft);color:var(--warn)}
+.pill.r{background:var(--bad);color:#fff}
+.dtabs{display:flex;gap:6px;overflow-x:auto;padding:12px 0}
+.dtabs button{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:99px;padding:8px 16px;font:inherit;cursor:pointer;white-space:nowrap}
+.dtabs button.on{background:var(--g1);color:#fff;border-color:var(--g1)}
+.kpi b{font-size:30px;display:block;color:var(--ok)}
+.kpi span{color:var(--mute);font-size:14px}
+.bar{height:12px;border-radius:8px;background:var(--soft);overflow:hidden;margin:8px 0}
+.fill{height:100%;background:var(--g2);transition:width .5s}
+.row2{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.sc{overflow-x:auto}
+table{width:100%;border-collapse:collapse;min-width:480px}
+th,td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line)}
+th{color:var(--mute);font-weight:600;font-size:14px}
+ul.l{margin:0;padding-left:18px}ul.l li{margin:5px 0}
+.dash{padding-bottom:60px}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <span class="logo">🌱 NabbaTech</span>
+  <span class="links"><a href="#features">Features</a><a href="#how">How it works</a><a href="#pricing">Pricing</a></span>
+  <button class="b ghost s" id="lg">Login</button><button class="b s" id="rg">Get started</button>
+</div></header>
+
+<main id="landing">
+<div class="hero"><div class="wrap">
+  <h1>Grow Smarter.<br>Farm Better.</h1>
+  <p>NabbaTech connects your soil sensors, water valves and plant health checks in one dashboard. It can open and close irrigation valves for you, so water goes where and when crops need it.</p>
+  <div class="row"><button class="b light" id="rg2">Create a farm account</button><button class="b ghost" id="demo" style="color:#fff">View demo dashboard</button></div>
+</div></div>
+
+<section class="s" id="features"><div class="wrap">
+  <h2>Everything your farm needs in one place</h2>
+  <div class="cols">
+    <div class="card"><div class="ico">💧</div><h3>Smart irrigation</h3><p>Set a moisture target and a maximum watering time. Valves open and close automatically, or by hand from your phone or browser.</p></div>
+    <div class="card"><div class="ico">🔍</div><h3>AI crop protection</h3><p>Photograph a leaf and get a possible diagnosis with a confidence score, and advice to call a specialist when it is unsure.</p></div>
+    <div class="card"><div class="ico">🌾</div><h3>Farms and fields</h3><p>Manage several farms, fields and crops, and see which fields need attention.</p></div>
+    <div class="card"><div class="ico">📊</div><h3>Water reports</h3><p>Daily, weekly and monthly water use and irrigation history, so you can cut waste.</p></div>
+    <div class="card"><div class="ico">👥</div><h3>Team tasks</h3><p>Add employees and assign field tasks.</p></div>
+    <div class="card"><div class="ico">📱</div><h3>Phone and web, one account</h3><p>Open a valve on the website and the NabbaTech app shows it right away.</p></div>
+  </div>
+</div></section>
+
+<section class="s" id="how" style="background:var(--card)"><div class="wrap">
+  <h2>How a valve gets opened</h2>
+  <div class="flow"><span>Soil sensor</span>›<span>IoT controller (ESP32)</span>›<span>NabbaTech cloud</span>›<span>Solenoid valve</span></div>
+  <p style="max-width:680px;color:var(--mute)">The software never switches water by itself. It sends commands to a controller wired to the valve. If the connection drops, the controller closes the valve. Every farm also gets a manual emergency shutoff.</p>
+</div></section>
+
+<section class="s" id="pricing"><div class="wrap">
+  <h2>Simple plans for farms</h2>
+  <div class="cols">
+    <div class="card price"><h3>Starter</h3><b>1,500 DA/month</b><ul><li>One farm</li><li>Field and sensor dashboard</li><li>Manual and automatic irrigation</li></ul><button class="b s" data-reg>Start free trial</button></div>
+    <div class="card price hot"><h3>Professional</h3><b>3,000 DA/month</b><ul><li>Multiple farms and fields</li><li>AI diagnosis and reports</li><li>Employees and tasks</li></ul><button class="b s" data-reg>Start free trial</button></div>
+    <div class="card price"><h3>Enterprise</h3><b>Custom</b><ul><li>Large estates and cooperatives</li><li>Tailored setup and support</li></ul><button class="b s ghost" data-reg>Contact us</button></div>
+  </div>
+  <p style="color:var(--mute)">Sensors, controllers and valves are priced separately. Payment by CIB, Edahabia or bank transfer is planned and not connected yet.</p>
+</div></section>
+<footer><div class="wrap">🌱 NabbaTech · Grow Smarter. Farm Better. · Prototype website with simulated data.</div></footer>
+</main>
+
+<main id="dash" class="dash" hidden><div class="wrap">
+  <div class="row2" style="padding-top:18px"><div><h2 style="margin:0" id="fn">Green Valley Farm</h2><span class="pill w">Demo · simulated sensors and valves, no hardware connected</span></div><button class="b ghost s" id="out" style="color:var(--ink)">Log out</button></div>
+  <div class="dtabs"><button class="on" data-d="ov">Overview</button><button data-d="fl">Fields</button><button data-d="ir">Irrigation</button><button data-d="rp">Reports</button></div>
+
+  <div class="dv" id="ov">
+    <div class="cols" style="margin-top:0">
+      <div class="card kpi"><b>1</b><span>Farm</span></div>
+      <div class="card kpi"><b>3</b><span>Fields · 4.5 ha</span></div>
+      <div class="card kpi"><b>12</b><span>Sensors online</span></div>
+      <div class="card kpi"><b id="vo">0</b><span>Valves open (of 3)</span></div>
+      <div class="card kpi"><b id="kw">0 L</b><span>Water used today</span></div>
+    </div>
+    <div class="card" style="margin-top:14px"><h3>Recent alerts</h3><ul class="l" id="al"></ul></div>
+  </div>
+
+  <div class="dv" id="fl" hidden><div class="card sc"><table><thead><tr><th>Field</th><th>Size</th><th>Sensors</th><th>Soil moisture</th><th>Status</th></tr></thead><tbody id="ft"></tbody></table></div></div>
+
+  <div class="dv" id="ir" hidden>
+    <div class="row2"><span style="color:var(--mute)">Targets: open below 35%, close at 55%, max 15 min per cycle (demo clock: 1 second = 1 minute).</span><button class="b s" id="es" style="background:var(--bad)">Emergency shutoff, all valves</button></div>
+    <div id="zones" style="margin-top:12px"></div>
+    <div class="card"><h3>Irrigation history</h3><ul class="l" id="lg2"></ul></div>
+  </div>
+
+  <div class="dv" id="rp" hidden><div class="card"><h3>Water use this week (litres)</h3><small style="color:var(--mute)">Earlier days are demo data. Today updates live from the simulation.</small>
+    <svg viewBox="0 0 350 190" style="width:100%;max-width:560px;margin-top:8px" id="ch" role="img" aria-label="Bar chart of weekly water use"></svg>
+    <p style="color:var(--mute)">PDF report export is planned.</p></div></div>
+</div></main>
+
+<div class="modal" id="md" hidden><div class="box">
+  <div id="pr">
+    <h3>Create your NabbaTech account</h3><p style="color:var(--mute);margin-top:0">Prototype: nothing is stored or emailed.</p>
+    <div class="fg">
+      <label>Full name<input id="r1"></label><label>Email<input id="r2" type="email"></label>
+      <label>Password (8+ characters)<input id="r3" type="password"></label><label>Farm or business name<input id="r4"></label>
+      <label>Country<input id="r5" value="Algeria"></label><label>Farm location<input id="r6"></label>
+      <label>Farm size (hectares)<input id="r7" type="number" min="0"></label><label>Main crops<input id="r8"></label>
+    </div>
+    <div class="err" id="re"></div>
+    <div class="row2"><button class="b" id="rs">Create account</button><button class="b ghost" data-x style="color:var(--ink)">Cancel</button></div>
+  </div>
+  <div id="pl" hidden>
+    <h3>Log in</h3><label>Email<input id="l1" type="email"></label><label style="margin-top:8px">Password<input id="l2" type="password"></label>
+    <div class="err" id="le"></div>
+    <div class="row2"><button class="b" id="ls">Log in</button><button class="b ghost" data-x style="color:var(--ink)">Cancel</button></div>
+  </div>
+  <div id="pd" hidden>
+    <h3>Account ready</h3><p>In a real launch you would confirm your email first. Open your dashboard to try irrigation control with simulated devices.</p>
+    <button class="b" id="od">Open dashboard</button>
+  </div>
+</div></div>
+
+<script>
+const $=id=>document.getElementById(id),qa=s=>document.querySelectorAll(s);
+const T=55,MIN=35,MAX=15;
+const Z=[{n:'Field 01 · Tomatoes',ha:'2 ha',s:4,m:48},{n:'Field 02 · Lettuce',ha:'1 ha',s:3,m:38},{n:'Field 03 · Peppers',ha:'1.5 ha',s:5,m:56}].map(z=>({...z,v:0,a:1,ot:0}));
+const S={L:0,al:['Welcome to the NabbaTech demo dashboard.'],lg:[]};
+const clk=()=>new Date().toLocaleTimeString([], {hour:'2-digit',minute:'2-digit'});
+const lg=m=>{S.lg.unshift(clk()+' · '+m);S.lg.length=Math.min(S.lg.length,6)};
+const al=m=>{S.al.unshift(clk()+' · '+m);S.al.length=Math.min(S.al.length,4)};
+const shut=(z,w)=>{if(z.v){z.v=0;lg(z.n+': valve CLOSED ('+w+')')}};
+const opn=(z,w)=>{if(!z.v){z.v=1;z.ot=0;lg(z.n+': valve OPENED ('+w+')')}};
+$('zones').innerHTML=Z.map((z,i)=>'<div class="card"><div class="row2"><b>'+z.n+'</b><span class="pill" id="zv'+i+'"></span></div><div class="bar"><div class="fill" id="zf'+i+'"></div></div><div class="row2"><span id="zm'+i+'" style="color:var(--mute)"></span><span><button class="b s ghost" style="color:var(--ink)" data-a="'+i+'"></button> <button class="b s" data-o="'+i+'"></button></span></div></div>').join('');
+const D=['Mon','Tue','Wed','Thu','Fri','Sat','Today'],W0=[1240,1105,1320,980,1150,1010];
+function draw(){
+  let open=0;
+  Z.forEach((z,i)=>{if(z.v)open++;const m=Math.round(z.m);
+    $('zv'+i).textContent=z.v?'Valve OPEN':'Valve CLOSED';$('zv'+i).className='pill'+(z.v?'':' w');
+    $('zf'+i).style.width=m+'%';
+    $('zm'+i).textContent='Soil moisture '+m+'% · '+(z.a?'Automatic':'Manual');
+    const a=document.querySelector('[data-a="'+i+'"]'),o=document.querySelector('[data-o="'+i+'"]');
+    a.textContent=z.a?'Switch to manual':'Switch to automatic';o.textContent=z.v?'Close valve':'Open valve';o.disabled=!!z.a;});
+  $('vo').textContent=open;$('kw').textContent=S.L+' L';
+  $('al').innerHTML=S.al.map(x=>'<li>'+x+'</li>').join('');
+  $('lg2').innerHTML=S.lg.map(x=>'<li>'+x+'</li>').join('')||'<li>No irrigation activity yet.</li>';
+  $('ft').innerHTML=Z.map(z=>{const bad=z.m<MIN;return '<tr><td>'+z.n+'</td><td>'+z.ha+'</td><td>'+z.s+'</td><td>'+Math.round(z.m)+'%</td><td><span class="pill'+(bad?' w':'')+'">'+(bad?'Needs monitoring':'Healthy')+'</span></td></tr>'}).join('');
+  const W=W0.concat(600+S.L);
+  $('ch').innerHTML=W.map((v,i)=>{const h=Math.round(v/1600*140);return '<rect x="'+(18+i*46)+'" y="'+(160-h)+'" width="30" height="'+h+'" rx="6" fill="var(--g2)"/><text x="'+(33+i*46)+'" y="178" text-anchor="middle" font-size="11" fill="var(--mute)">'+D[i]+'</text>'}).join('');
+}
+setInterval(()=>{
+  Z.forEach(z=>{
+    if(z.v){z.m=Math.min(100,z.m+1.6);z.ot++;S.L+=20;
+      if(z.a&&z.m>=T){shut(z,'target reached');al(z.n+' was watered successfully.')}
+      else if(z.ot>=MAX){shut(z,'maximum time reached');al(z.n+': maximum watering time reached.')}
+    }else{z.m=Math.max(0,z.m-.9);if(z.a&&z.m<MIN){opn(z,'soil below '+MIN+'%');al(z.n+': automatic watering started.')}}
+  });draw();
+},1000);
+function modal(p){$('md').hidden=!p;['pr','pl','pd'].forEach(x=>$(x).hidden=x!==p)}
+function enter(name){$('fn').textContent=name;$('landing').hidden=true;$('dash').hidden=false;modal(null);scrollTo(0,0)}
+document.addEventListener('click',e=>{
+  const b=e.target.closest('button');if(!b)return;const id=b.id;
+  if(id==='rg'||id==='rg2'||b.hasAttribute('data-reg'))modal('pr');
+  else if(id==='lg')modal('pl');
+  else if(b.hasAttribute('data-x'))modal(null);
+  else if(id==='demo')enter('Green Valley Farm');
+  else if(id==='od')enter($('r4').value.trim()||'Green Valley Farm');
+  else if(id==='out'){$('dash').hidden=true;$('landing').hidden=false;scrollTo(0,0)}
+  else if(id==='rs'){
+    const ok=['r1','r2','r3','r4','r5','r6','r7','r8'].every(k=>$(k).value.trim());
+    $('re').textContent=!ok?'Please fill in every field.':!/^\S+@\S+\.\S+$/.test($('r2').value)?'Enter a valid email address.':$('r3').value.length<8?'Use a password with at least 8 characters.':'';
+    if(!$('re').textContent)modal('pd');
+  }
+  else if(id==='ls'){
+    $('le').textContent=!/^\S+@\S+\.\S+$/.test($('l1').value)?'Enter a valid email address.':!$('l2').value?'Enter your password.':'';
+    if(!$('le').textContent)enter('Green Valley Farm');
+  }
+  else if(b.dataset.d){qa('.dv').forEach(x=>x.hidden=x.id!==b.dataset.d);qa('.dtabs button').forEach(x=>x.classList.toggle('on',x===b))}
+  else if(b.dataset.a){const z=Z[+b.dataset.a];z.a=z.a?0:1}
+  else if(b.dataset.o){const z=Z[+b.dataset.o];z.v?shut(z,'manual'):opn(z,'manual')}
+  else if(id==='es'){Z.forEach(z=>{z.a=0;shut(z,'EMERGENCY SHUTOFF')});al('Emergency shutoff: all valves closed. Automatic mode is off.')}
+  draw();
+});
+draw();
+</script>
+</body>
+</html>
